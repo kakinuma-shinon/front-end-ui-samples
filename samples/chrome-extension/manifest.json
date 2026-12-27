@@ -1,0 +1,1 @@
+{"content_scripts":[{"js":["content.js"],"matches":["https://example.com/*"],"run_at":"document_idle"}],"description":"Generalized sample: adds an on-page verification checklist panel.","manifest_version":3,"name":"Verification Helper (Sample)","version":"1.0.0"}
