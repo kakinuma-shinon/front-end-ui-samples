@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form &amp; LP UI Samples | Front-end Portfolio Demo</title>
+  <meta name="description" content="HTML/CSS/JavaScriptで実装した、LP・Webフォーム・データ表示のUIサンプル集です。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <p class="logo">UI Samples</p>
+      <nav aria-label="ページ内ナビゲーション">
+        <a href="#form-demo">フォーム</a>
+        <a href="#chart-demo">ログ可視化</a>
+        <a href="#cards-demo">画面部品</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. LP hero: semantic landmarks, responsive layout, one clear CTA -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Front-end UI / HTML・CSS・JavaScript</p>
+        <h1 id="hero-title">迷わず進める、<br>やさしいWebフォームへ。</h1>
+        <p class="lead">入力のつまずきを減らす工夫を、小さなデモでまとめました。エラー表示、進捗、文字数、データの見せ方まで、実務で意識してきたポイントを実装しています。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#form-demo">フォームデモを見る</a>
+          <a class="button button-ghost" href="#chart-demo">離脱分析デモを見る</a>
+        </div>
+        <ul class="hero-points">
+          <li>キーボード操作と読み上げを意識</li>
+          <li>スマホでも崩れないレスポンシブ</li>
+          <li>フレームワークなしの素のJS</li>
+        </ul>
+      </div>
+      <div class="hero-card" aria-label="改善ポイントの要約">
+        <h2>このデモで見せる工夫</h2>
+        <ol>
+          <li><strong>先に伝える</strong><span>必須・形式・文字数を入力前に表示</span></li>
+          <li><strong>その場で直せる</strong><span>項目ごとのエラーと修正方法</span></li>
+          <li><strong>数字で見る</strong><span>離脱ポイントをグラフで特定</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. Form demo: validation, error summary, character counter, success state -->
+    <section id="form-demo" class="section container" aria-labelledby="form-title">
+      <div class="section-head">
+        <p class="eyebrow">Sample 01</p>
+        <h2 id="form-title">申し込みフォームのUI実装</h2>
+        <p>金融系フォームの実務経験をもとに、一般化したサンプルです。送信はされません（デモ動作のみ）。</p>
+      </div>
+
+      <form id="sample-form" class="form-card" novalidate>
+        <div id="error-summary" class="error-summary" tabindex="-1" hidden></div>
+
+        <div class="progress" aria-hidden="true">
+          <span id="progress-bar"></span>
+        </div>
+        <p id="progress-text" class="progress-text" aria-live="polite">入力は 0 / 4 項目です</p>
+
+        <div class="field">
+          <label for="name">お名前 <span class="required">必須</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="例）山田 花子" aria-describedby="name-error">
+          <p id="name-error" class="field-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">メールアドレス <span class="required">必須</span></label>
+          <p class="field-hint" id="email-hint">半角英数字で入力してください。例）hanako@example.jp</p>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="hanako@example.jp" aria-describedby="email-hint email-error">
+          <p id="email-error" class="field-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="plan">ご希望のプラン <span class="required">必須</span></label>
+          <select id="plan" name="plan" aria-describedby="plan-error">
+            <option value="">選択してください</option>
+            <option value="light">ライト（まず試したい）</option>
+            <option value="standard">スタンダード（おすすめ）</option>
+            <option value="support">サポート付き（相談しながら）</option>
+          </select>
+          <p id="plan-error" class="field-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="message">ご相談内容 <span class="required">必須</span></label>
+          <textarea id="message" name="message" rows="4" maxlength="200" placeholder="気になっていることを、ひとことで大丈夫です" aria-describedby="message-count message-error"></textarea>
+          <p id="message-count" class="field-hint">0 / 200文字</p>
+          <p id="message-error" class="field-error" hidden></p>
+        </div>
+
+        <button class="button button-primary button-wide" type="submit">入力内容を確認する</button>
+        <p id="form-success" class="form-success" role="status" hidden>入力できました。実際の画面では、ここで確認画面へ進みます。</p>
+      </form>
+    </section>
+
+    <!-- 3. Chart demo: generalized log-analysis episode, canvas + data table -->
+    <section id="chart-demo" class="section container" aria-labelledby="chart-title">
+      <div class="section-head">
+        <p class="eyebrow">Sample 02</p>
+        <h2 id="chart-title">離脱ポイントの可視化</h2>
+        <p>「感覚ではなくログから原因を特定する」進め方を、ダミーデータで再現したサンプルです。改善前後を切り替えられます。</p>
+      </div>
+      <div class="chart-card">
+        <div class="chart-controls" role="group" aria-label="表示データの切り替え">
+          <button type="button" class="chip is-active" data-dataset="before">改善前</button>
+          <button type="button" class="chip" data-dataset="after">改善後</button>
+        </div>
+        <canvas id="dropoff-chart" width="720" height="320" role="img" aria-label="ステップごとの離脱率の棒グラフ。数値は下の表でも確認できます。"></canvas>
+        <p id="chart-note" class="chart-note" aria-live="polite"></p>
+        <table class="data-table">
+          <caption>ステップごとの離脱率（ダミーデータ）</caption>
+          <thead><tr><th scope="col">ステップ</th><th scope="col">離脱率</th><th scope="col">気づき</th></tr></thead>
+          <tbody id="chart-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Cards demo: data-driven rendering for many-screen configuration work -->
+    <section id="cards-demo" class="section container" aria-labelledby="cards-title">
+      <div class="section-head">
+        <p class="eyebrow">Sample 03</p>
+        <h2 id="cards-title">画面部品のデータ駆動表示</h2>
+        <p>ページ数が多い画面群では、部品をデータから描画すると表記ゆれと修正漏れを減らせます。カテゴリで絞り込めます。</p>
+      </div>
+      <div class="chart-controls" role="group" aria-label="カテゴリで絞り込み">
+        <button type="button" class="chip is-active" data-filter="all">すべて</button>
+        <button type="button" class="chip" data-filter="form">フォーム</button>
+        <button type="button" class="chip" data-filter="lp">LP</button>
+        <button type="button" class="chip" data-filter="ops">運用改善</button>
+      </div>
+      <div id="card-grid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Front-end UI samples — HTML / CSS / JavaScript（ライブラリ不使用）</p>
+      <p class="footer-note">掲載データはすべて一般化したダミーデータです。実案件の画面・文言・数値は含みません。</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
